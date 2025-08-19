@@ -101,7 +101,7 @@ export class MemStorage implements IStorage {
     const adminUser: User = {
       id: randomUUID(),
       username: "admin",
-      password: "$2b$10$CwTycUXWue0Thq9StjUM0uJ8.LOkFJBD2n3r5LpKqf8CZDhV0GqcK", // password: admin123
+      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
       email: "admin@tallerpro.com",
       firstName: "Carlos",
       lastName: "Méndez",
@@ -110,6 +110,34 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
     this.users.set(adminUser.id, adminUser);
+
+    // Create a manager user for testing
+    const managerUser: User = {
+      id: randomUUID(),
+      username: "manager",
+      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
+      email: "manager@tallerpro.com",
+      firstName: "Ana",
+      lastName: "García",
+      role: "manager",
+      isActive: true,
+      createdAt: new Date(),
+    };
+    this.users.set(managerUser.id, managerUser);
+
+    // Create an employee user for testing
+    const employeeUser: User = {
+      id: randomUUID(),
+      username: "empleado",
+      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
+      email: "empleado@tallerpro.com",
+      firstName: "Luis",
+      lastName: "Rodríguez",
+      role: "employee",
+      isActive: true,
+      createdAt: new Date(),
+    };
+    this.users.set(employeeUser.id, employeeUser);
   }
 
   // Users
