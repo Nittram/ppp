@@ -97,11 +97,11 @@ export class MemStorage implements IStorage {
   }
 
   private initializeData() {
-    // Create default admin user
+    // Create simple test users with basic passwords
     const adminUser: User = {
-      id: randomUUID(),
+      id: "admin-id",
       username: "admin",
-      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
+      password: "$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", // password: password
       email: "admin@tallerpro.com",
       firstName: "Carlos",
       lastName: "Méndez",
@@ -111,33 +111,20 @@ export class MemStorage implements IStorage {
     };
     this.users.set(adminUser.id, adminUser);
 
-    // Create a manager user for testing
-    const managerUser: User = {
-      id: randomUUID(),
-      username: "manager",
-      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
-      email: "manager@tallerpro.com",
-      firstName: "Ana",
-      lastName: "García",
+    const testUser: User = {
+      id: "test-id",
+      username: "test",
+      password: "$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", // password: password
+      email: "test@tallerpro.com",
+      firstName: "Test",
+      lastName: "User",
       role: "manager",
       isActive: true,
       createdAt: new Date(),
     };
-    this.users.set(managerUser.id, managerUser);
+    this.users.set(testUser.id, testUser);
 
-    // Create an employee user for testing
-    const employeeUser: User = {
-      id: randomUUID(),
-      username: "empleado",
-      password: "$2b$10$DaH2Fpe6XZFoKmcNaYPKy.UXhfOsGUPTAAU2t0N.yFn1Ctuhb/GZm", // password: admin123
-      email: "empleado@tallerpro.com",
-      firstName: "Luis",
-      lastName: "Rodríguez",
-      role: "employee",
-      isActive: true,
-      createdAt: new Date(),
-    };
-    this.users.set(employeeUser.id, employeeUser);
+    console.log('Initialized users:', Array.from(this.users.values()).map(u => ({ username: u.username, role: u.role })));
   }
 
   // Users
